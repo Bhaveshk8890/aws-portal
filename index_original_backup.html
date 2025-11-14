@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AWS Console Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        * {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        .font-space {
+            font-family: 'Space Grotesk', monospace;
+        }
+        
+        body { 
+            margin: 0; 
+            padding: 0; 
+            letter-spacing: -0.01em;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+        
+        * {
+            scroll-behavior: smooth;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        .gradient-bg {
+            background: #000000;
+            position: relative;
+        }
+        
+        @keyframes awsGradient1 {
+            0%, 100% { 
+                transform: translate(0%, 0%) scale(1);
+                opacity: 0.8;
+            }
+            50% { 
+                transform: translate(30%, 20%) scale(1.2);
+                opacity: 0.6;
+            }
+        }
+        
+        @keyframes awsGradient2 {
+            0%, 100% { 
+                transform: translate(0%, 0%) scale(1);
+                opacity: 0.7;
+            }
+            50% { 
+                transform: translate(-20%, 30%) scale(1.3);
+                opacity: 0.5;
+            }
+        }
+        
+        @keyframes awsGradient3 {
+            0%, 100% { 
+                transform: translate(0%, 0%) scale(1);
+                opacity: 0.6;
+            }
+            50% { 
+                transform: translate(20%, -20%) scale(1.1);
+                opacity: 0.8;
+            }
+        }
+        
+        @keyframes awsGradient4 {
+            0%, 100% { 
+                transform: translate(0%, 0%) scale(1) rotate(0deg);
+                opacity: 0.5;
+            }
+            50% { 
+                transform: translate(-30%, -10%) scale(1.4) rotate(90deg);
+                opacity: 0.7;
+            }
+        }
+        
+        .aws-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .aws-gradient {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            will-change: transform, opacity;
+        }
+        
+        .aws-gradient-1 {
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, #FF9900 0%, transparent 70%);
+            top: -10%;
+            right: -10%;
+            animation: awsGradient1 25s ease-in-out infinite;
+        }
+        
+        .aws-gradient-2 {
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, #232F3E 0%, transparent 70%);
+            bottom: -10%;
+            left: -10%;
+            animation: awsGradient2 30s ease-in-out infinite;
+        }
+        
+        .aws-gradient-3 {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, #146EB4 0%, transparent 70%);
+            top: 40%;
+            left: 30%;
+            animation: awsGradient3 20s ease-in-out infinite;
+        }
+        
+        .aws-gradient-4 {
+            width: 900px;
+            height: 900px;
+            background: radial-gradient(circle, #EC7211 0%, transparent 70%);
+            top: 20%;
+            right: 20%;
+            animation: awsGradient4 35s ease-in-out infinite;
+        }
+        
+        .aws-gradient-5 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, #527FFF 0%, transparent 70%);
+            bottom: 20%;
+            right: 30%;
+            animation: awsGradient1 28s ease-in-out infinite reverse;
+        }
+        
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .aws-grid {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 153, 0, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 153, 0, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.5;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(40px) saturate(180%);
+            -webkit-backdrop-filter: blur(40px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform, box-shadow;
+        }
+        
+        .stat-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            transform: translateY(-2px) translateZ(0);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+        
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px) translateZ(0);
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0) translateZ(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        
+        .animate-fadeInUp { 
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            will-change: transform, opacity;
+        }
+        .animate-fadeIn { 
+            animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity;
+        }
+        .animate-pulse { 
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        .animate-spin { 
+            animation: spin 1s linear infinite;
+            will-change: transform;
+        }
+        .animate-slideInRight { 
+            animation: slideInRight 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform, opacity;
+        }
+        .animate-scaleIn { 
+            animation: scaleIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform, opacity;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(40px) saturate(180%);
+            -webkit-backdrop-filter: blur(40px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37),
+                        inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+        }
+        
+        .glass-card-strong {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(60px) saturate(200%);
+            -webkit-backdrop-filter: blur(60px) saturate(200%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5),
+                        inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+                        0 0 0 1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-hover {
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-12px) scale(1.02);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(59, 130, 246, 0.4);
+            box-shadow: 0 24px 48px rgba(59, 130, 246, 0.2),
+                        0 0 0 1px rgba(59, 130, 246, 0.1),
+                        inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+        }
+        
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.8), rgba(37, 99, 235, 0.9)) !important;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            box-shadow: 0 4px 16px rgba(59, 130, 246, 0.3),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            will-change: transform, box-shadow;
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px) translateZ(0);
+            box-shadow: 0 8px 24px rgba(59, 130, 246, 0.4),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn-primary:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .btn-primary:active {
+            transform: scale(0.98) translateZ(0);
+            transition: all 0.1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #3b82f6;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        textarea {
+            background: rgba(0, 0, 0, 0.4) !important;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform, box-shadow;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            background: rgba(0, 0, 0, 0.5) !important;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15),
+                        inset 0 1px 2px rgba(0, 0, 0, 0.3);
+            transform: scale(1.01) translateZ(0);
+        }
+        
+        .status-badge {
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        .search-bar {
+            background: rgba(255, 255, 255, 0.05) !important;
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            will-change: transform, box-shadow;
+        }
+        
+        .search-bar:focus {
+            transform: scale(1.01) translateZ(0);
+            background: rgba(255, 255, 255, 0.08) !important;
+            border-color: rgba(59, 130, 246, 0.5);
+            box-shadow: 0 8px 32px rgba(59, 130, 246, 0.2),
+                        0 0 0 4px rgba(59, 130, 246, 0.1),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+        
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            animation: slideInRight 0.5s ease-out;
+            backdrop-filter: blur(60px) saturate(200%);
+            -webkit-backdrop-filter: blur(60px) saturate(200%);
+        }
+        
+        .copy-btn {
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .card-hover:hover .copy-btn {
+            opacity: 1;
+        }
+        
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        
+        .title-glow {
+            background: linear-gradient(135deg, #ffffff 0%, #FF9900 50%, #146EB4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: none;
+            filter: drop-shadow(0 0 30px rgba(255, 153, 0, 0.3));
+        }
+        
+        .aws-logo {
+            display: inline-block;
+            background: linear-gradient(135deg, #FF9900, #EC7211);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 20px rgba(255, 153, 0, 0.5));
+            animation: logoFloat 3s ease-in-out infinite;
+        }
+        
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+        
+        .subtitle-gradient {
+            background: linear-gradient(90deg, #9CA3AF, #FFFFFF, #9CA3AF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .title-container {
+            position: relative;
+        }
+        
+        .title-container::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 200px;
+            background: radial-gradient(ellipse, rgba(255, 153, 0, 0.15), transparent);
+            filter: blur(60px);
+            z-index: -1;
+        }
+        
+        .nav-glass {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(60px) saturate(180%);
+            -webkit-backdrop-filter: blur(60px) saturate(180%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+        }
+    </style>
+</head>
+
+<body class="gradient-bg min-h-screen">
+    <div id="root"></div>
+
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+        const { useState, useEffect, useMemo } = React;
+
+        const CLIENT_ACCOUNTS = {
+            "paynearby-master": { name: "PayNearby Master", account_id: "030412357151", role_name: "shellkode-power", region: "ap-south-1" },
+            "paynearby-prod": { name: "PayNearby Prod", account_id: "816678308720", role_name: "shellkode-power", region: "ap-south-1" },
+            "paynearby-uat": { name: "PayNearby UAT", account_id: "705454746869", role_name: "shellkode-power", region: "ap-south-1" },
+            "paynearby-poc": { name: "PayNearby POC", account_id: "906267046346", role_name: "shellkode-power", region: "ap-south-1" },
+            "vanan-crm-62": { name: "Vanan CRM-62", account_id: "628668872251", role_name: "ShellKode-power-team", region: "ap-south-1" },
+            "vanan-crm-29": { name: "Vanan CRM-29", account_id: "294433585290", role_name: "shellkode-power", region: "ap-south-1" },
+            "nn": { name: "Narayana Nethralaya", account_id: "885020727075", role_name: "shellkode-power", region: "ap-south-1" },
+            "botree-ops": { name: "Botree Operations", account_id: "181833654912", role_name: "operations-shellkode", region: "ap-south-1" },
+            "botree-secondary": { name: "Botree Secondary", account_id: "396913726602", role_name: "Shelkode", region: "ap-south-1" },
+            "finneva": { name: "Finneva", account_id: "308756928929", role_name: "shellkode-power", region: "ap-south-1" },
+            "lucas": { name: "Lucas TVS", account_id: "360634778320", role_name: "Lucas_Indian", region: "ap-south-1" },
+            "5c": { name: "5C Network", account_id: "256388944172", role_name: "shellkode-power", region: "ap-south-1" },
+            "uwc": { name: "UWC Client", account_id: "571429118589", role_name: "Shellkode-team", region: "ap-south-1" }
+        };
+
+        function NavigationBar({ onLogout }) {
+            return (
+                <nav className="nav-glass p-4 animate-fadeIn sticky top-0 z-50">
+                    <div className="max-w-7xl mx-auto flex justify-between items-center">
+                        <div className="flex items-center gap-3">
+                            <div className="text-3xl aws-logo">☁️</div>
+                            <div>
+                                <h1 className="text-white text-xl font-bold tracking-tight" style={{lineHeight: 1.2}}>AWS Portal</h1>
+                                <p className="text-orange-400 text-xs font-medium">Console Manager</p>
+                            </div>
+                        </div>
+                        <div className="flex items-center gap-3">
+                            <a href="#" className="nav-link text-gray-300 hover:text-white font-medium px-4 py-2 rounded-lg hover:bg-white/5 transition-all">
+                                <span className="mr-1">🏠</span> Home
+                            </a>
+                            <a href="http://localhost:5000" target="_blank" className="nav-link text-gray-300 hover:text-white font-medium px-4 py-2 rounded-lg hover:bg-white/5 transition-all">
+                                <span className="mr-1">🔐</span> Auto-Login
+                            </a>
+                            <button
+                                onClick={onLogout}
+                                className="px-5 py-2 rounded-lg font-medium cursor-pointer transition-all bg-gradient-to-r from-orange-500/20 to-red-500/20 hover:from-orange-500/30 hover:to-red-500/30 border border-orange-500/30 text-orange-300 hover:text-orange-200"
+                            >
+                                <span className="mr-1">🚪</span> Logout
+                            </button>
+                        </div>
+                    </div>
+                </nav>
+            );
+        }
+
+        function Footer() {
+            return (
+                <footer className="nav-glass text-gray-400 p-6 mt-12">
+                    <div className="container mx-auto text-center">
+                        <p className="text-sm font-light">&copy; 2025 AWS Portal. All rights reserved.</p>
+                    </div>
+                </footer>
+            );
+        }
+
+        function AWSConsolePortal() {
+            const [credentials, setCredentials] = useState(null);
+            const [rawInput, setRawInput] = useState({});
+            const [loading, setLoading] = useState({});
+            const [status, setStatus] = useState({});
+            const [mounted, setMounted] = useState(false);
+            const [searchTerm, setSearchTerm] = useState('');
+            const [toast, setToast] = useState(null);
+            const [stats, setStats] = useState({ total: 0, active: 0, services: 0 });
+            const [autoLoginServices, setAutoLoginServices] = useState({});
+            const [autoLoginLoading, setAutoLoginLoading] = useState({});
+            const [storedClients, setStoredClients] = useState({});
+
+            useEffect(() => {
+                setMounted(true);
+                
+                // Load credentials
+                fetch("http://localhost:5004/api/all-credentials")
+                    .then(response => response.json())
+                    .then((data) => {
+                        if (data.success) {
+                            setCredentials(data);
+                            setStats({ total: Object.keys(CLIENT_ACCOUNTS).length, active: 0 });
+                        } else {
+                            console.error("Failed to load credentials:", data.error);
+                        }
+                    })
+                    .catch((err) => {
+                        console.error("Error fetching credentials:", err);
+                    });
+                
+                // Load auto-login services
+                fetch("http://localhost:5004/api/auto-login-services")
+                    .then(response => response.json())
+                    .then((data) => {
+                        if (data.success) {
+                            setAutoLoginServices(data.services);
+                            setStats(prev => ({ ...prev, services: Object.keys(data.services).length }));
+                        }
+                    })
+                    .catch((err) => {
+                        console.error("Error fetching auto-login services:", err);
+                    });
+                
+                // Load stored credentials info
+                fetch("http://localhost:5004/api/get-stored-credentials")
+                    .then(response => response.json())
+                    .then((data) => {
+                        if (data.success) {
+                            setStoredClients(data.stored_clients);
+                        }
+                    })
+                    .catch((err) => {
+                        console.error("Error fetching stored credentials:", err);
+                    });
+            }, []);
+            
+            const showToast = (message, type = 'success') => {
+                setToast({ message, type });
+                setTimeout(() => setToast(null), 3000);
+            };
+            
+            const copyToClipboard = (text, label) => {
+                navigator.clipboard.writeText(text);
+                showToast(`${label} copied to clipboard!`);
+            };
+            
+            const filteredAccounts = useMemo(() => {
+                return Object.entries(CLIENT_ACCOUNTS).filter(([key, account]) => {
+                    const search = searchTerm.toLowerCase();
+                    return account.name.toLowerCase().includes(search) || 
+                           account.account_id.includes(search) ||
+                           key.toLowerCase().includes(search);
+                });
+            }, [searchTerm]);
+
+            const parseExportFormat = (txt) => {
+                const lines = txt.trim().split("\n");
+                let creds = {};
+                lines.forEach((line) => {
+                    let m;
+                    if ((m = line.match(/AWS_ACCESS_KEY_ID="?([^"]+)"?/)))
+                        creds.accessKeyId = m[1];
+                    if ((m = line.match(/AWS_SECRET_ACCESS_KEY="?([^"]+)"?/)))
+                        creds.secretAccessKey = m[1];
+                    if ((m = line.match(/AWS_SESSION_TOKEN="?([^"]+)"?/)))
+                        creds.sessionToken = m[1];
+                });
+                return creds;
+            };
+
+            const handleRawInputChange = (clientKey, value) => {
+                setRawInput(prev => ({ ...prev, [clientKey]: value }));
+                const parsed = parseExportFormat(value);
+                if (parsed.accessKeyId && parsed.secretAccessKey && parsed.sessionToken) {
+                    setCredentials(prev => ({ ...prev, [clientKey]: parsed }));
+                }
+            };
+
+            const openConsoleWithStored = async (clientKey) => {
+                setLoading(prev => ({ ...prev, [clientKey]: true }));
+                setStatus(prev => ({ ...prev, [clientKey]: "Logging out previous session..." }));
+
+                const logoutWindow = window.open('https://us-east-1.console.aws.amazon.com/console/logout!doLogout', '_blank');
+                await new Promise(resolve => setTimeout(resolve, 1500));
+                if (logoutWindow) logoutWindow.close();
+                
+                setStatus(prev => ({ ...prev, [clientKey]: "Connecting..." }));
+
+                const response = await fetch("http://localhost:5004/api/generate-console-url", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        client_key: clientKey,
+                        use_stored: true
+                    }),
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    window.open(data.console_url, "_blank");
+                    setStatus(prev => ({ ...prev, [clientKey]: "✅ Logged In" }));
+                    showToast(`Successfully opened ${CLIENT_ACCOUNTS[clientKey].name}!`);
+                    setStats(prev => ({ ...prev, total: stats.total, active: 1, services: stats.services }));
+                } else {
+                    setStatus(prev => ({ ...prev, [clientKey]: "❌ " + data.error }));
+                    showToast(data.error, 'error');
+                }
+                
+                setLoading(prev => ({ ...prev, [clientKey]: false }));
+            };
+
+            const openConsole = async (clientKey) => {
+                const creds = credentials[clientKey];
+                if (!creds) return;
+
+                setLoading(prev => ({ ...prev, [clientKey]: true }));
+                setStatus(prev => ({ ...prev, [clientKey]: "Logging out previous session..." }));
+
+                const logoutWindow = window.open('https://us-east-1.console.aws.amazon.com/console/logout!doLogout', '_blank');
+                await new Promise(resolve => setTimeout(resolve, 1500));
+                if (logoutWindow) logoutWindow.close();
+                
+                setStatus(prev => ({ ...prev, [clientKey]: "Connecting..." }));
+
+                const response = await fetch("http://localhost:5004/api/generate-console-url", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        client_key: clientKey,
+                        access_key_id: creds.accessKeyId,
+                        secret_access_key: creds.secretAccessKey,
+                        session_token: creds.sessionToken,
+                    }),
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    window.open(data.console_url, "_blank");
+                    setStatus(prev => ({ ...prev, [clientKey]: "✅ Logged In" }));
+                    showToast(`Successfully opened ${CLIENT_ACCOUNTS[clientKey].name}!`);
+                    setStats(prev => ({ ...prev, total: stats.total, active: 1, services: stats.services }));
+                } else {
+                    setStatus(prev => ({ ...prev, [clientKey]: "❌ " + data.error }));
+                    showToast(data.error, 'error');
+                }
+                
+                setLoading(prev => ({ ...prev, [clientKey]: false }));
+            };
+
+            const openURL = (url, errorMessage = "URL not available for this service.") => {
+                if (url) {
+                    window.open(url, "_blank");
+                } else {
+                    alert(errorMessage);
+                }
+            };
+
+            const automateLogin = (serviceKey) => {
+                setStatus(prev => ({ ...prev, [serviceKey]: "Logging in..." }));
+
+                fetch("http://localhost:5004/api/automate-login", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ service_key: serviceKey })
+                })
+                    .then(response => response.json())
+                    .then((data) => {
+                        if (data.success) {
+                            setStatus(prev => ({ ...prev, [serviceKey]: "Login successful!" }));
+                        } else {
+                            setStatus(prev => ({ ...prev, [serviceKey]: `Error: ${data.error}` }));
+                        }
+                    })
+                    .catch(err => {
+                        setStatus(prev => ({ ...prev, [serviceKey]: `Error: ${err.message}` }));
+                    });
+            };
+
+            const handleLogout = () => {
+                window.open('https://us-east-1.console.aws.amazon.com/console/logout!doLogout', '_blank');
+                setRawInput({});
+                setStatus({});
+                setStats(prev => ({ ...prev, active: 0 }));
+                showToast('Logged out successfully. All credentials cleared.', 'success');
+            };
+
+            const triggerAutoLogin = async (serviceKey) => {
+                setAutoLoginLoading(prev => ({ ...prev, [serviceKey]: true }));
+                
+                try {
+                    const response = await fetch("http://localhost:5004/api/auto-login", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ service_key: serviceKey })
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        showToast(data.message);
+                    } else {
+                        showToast(data.error, 'error');
+                    }
+                } catch (error) {
+                    showToast(`Auto-login failed: ${error.message}`, 'error');
+                } finally {
+                    setAutoLoginLoading(prev => ({ ...prev, [serviceKey]: false }));
+                }
+            };
+
+            const openGrafana = () => {
+                fetch("http://localhost:5004/api/grafana-url")
+                    .then(response => response.json())
+                    .then(data => {
+                        openURL(data.url, "Error: Unable to fetch Grafana URL.");
+                    })
+                    .catch(err => alert("Failed to fetch Grafana URL: " + err));
+            };
+
+            const openService = (url) => openURL(url);
+
+            if (!credentials) {
+                return (
+                    <div className="min-h-screen gradient-bg flex items-center justify-center">
+                        <div className="text-center">
+                            <div className="inline-block w-16 h-16 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mb-4"></div>
+                            <p className="text-white text-xl shimmer">Loading credentials...</p>
+                        </div>
+                    </div>
+                );
+            }
+            
+            const AnimatedBackground = () => (
+                <div className="aws-bg">
+                    <div className="aws-grid"></div>
+                    <div className="aws-gradient aws-gradient-1"></div>
+                    <div className="aws-gradient aws-gradient-2"></div>
+                    <div className="aws-gradient aws-gradient-3"></div>
+                    <div className="aws-gradient aws-gradient-4"></div>
+                    <div className="aws-gradient aws-gradient-5"></div>
+                </div>
+            );
+
+            return (
+                <div className="min-h-screen gradient-bg flex flex-col">
+                    <AnimatedBackground />
+                    {toast && (
+                        <div className={`toast glass-card-strong p-4 rounded-2xl shadow-2xl ${toast.type === 'error' ? 'border-red-500' : 'border-green-500'} border-l-4`}>
+                            <p className={`font-medium ${toast.type === 'error' ? 'text-red-300' : 'text-green-300'}`}>
+                                {toast.type === 'error' ? '❌' : '✅'} {toast.message}
+                            </p>
+                        </div>
+                    )}
+                    <NavigationBar onLogout={handleLogout} />
+                    <main className="flex-grow p-8 relative z-10">
+                        <div className="title-container mb-12">
+                            <div className="text-center animate-fadeInUp" style={{animationDelay: '0.1s', opacity: mounted ? 1 : 0}}>
+                                <div className="aws-logo text-7xl mb-4" style={{fontWeight: 900}}>
+                                    ☁️
+                                </div>
+                                <h1 className="text-6xl md:text-7xl font-black mb-3 tracking-tight title-glow" style={{fontWeight: 900, lineHeight: 1.1}}>
+                                    AWS Console Portal
+                                </h1>
+                                <div className="flex items-center justify-center gap-3 mb-6">
+                                    <div className="h-px w-16 bg-gradient-to-r from-transparent via-orange-500 to-transparent"></div>
+                                    <p className="subtitle-gradient text-xl font-medium tracking-wide">
+                                        Enterprise Cloud Management
+                                    </p>
+                                    <div className="h-px w-16 bg-gradient-to-r from-transparent via-orange-500 to-transparent"></div>
+                                </div>
+                                <p className="text-gray-400 text-sm font-light max-w-2xl mx-auto mb-4">
+                                    Seamlessly manage AWS accounts and automate service logins with enterprise-grade security
+                                </p>
+                                <div className="inline-flex items-center gap-2 px-4 py-2 glass-card-strong rounded-full">
+                                    <span className="text-orange-400 text-xs">✨</span>
+                                    <span className="text-gray-300 text-xs font-medium">Crafted by</span>
+                                    <span className="text-orange-400 text-xs font-bold">Bhavesh Kumar Parmar</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div className="max-w-7xl mx-auto mb-12 animate-fadeInUp" style={{animationDelay: '0.3s', opacity: mounted ? 1 : 0}}>
+                            <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
+                                <div className="relative flex-grow max-w-md">
+                                    <input
+                                        type="text"
+                                        placeholder="🔍 Search accounts..."
+                                        value={searchTerm}
+                                        onChange={(e) => setSearchTerm(e.target.value)}
+                                        className="search-bar w-full p-4 text-white rounded-2xl focus:outline-none font-medium"
+                                    />
+                                </div>
+                                <div className="flex gap-4">
+                                    <div className="stat-card px-4 py-3 rounded-2xl">
+                                        <p className="text-gray-400 text-xs font-medium uppercase tracking-wide">AWS Accounts</p>
+                                        <p className="text-white text-2xl font-bold mt-1">{stats.total}</p>
+                                    </div>
+                                    <div className="stat-card px-4 py-3 rounded-2xl">
+                                        <p className="text-gray-400 text-xs font-medium uppercase tracking-wide">Services</p>
+                                        <p className="text-blue-400 text-2xl font-bold mt-1">{stats.services}</p>
+                                    </div>
+                                    <div className="stat-card px-4 py-3 rounded-2xl">
+                                        <p className="text-gray-400 text-xs font-medium uppercase tracking-wide">Active</p>
+                                        <p className="text-green-400 text-2xl font-bold mt-1">{stats.active}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        {status.global && (
+                            <div className="text-center text-yellow-300 text-lg mb-6 p-4 glass-card-strong max-w-2xl mx-auto rounded-2xl status-badge font-medium">
+                                {status.global}
+                            </div>
+                        )}
+
+                        {/* AWS Accounts Section */}
+                        <div className="max-w-7xl mx-auto mb-8">
+                            <div className="text-center mb-8">
+                                <h2 className="text-3xl font-bold text-white mb-2">☁️ AWS Console Access</h2>
+                                <p className="text-gray-400">Manage your AWS accounts and console access</p>
+                            </div>
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto mb-16">
+                            {filteredAccounts.length === 0 ? (
+                                <div className="col-span-full text-center py-12">
+                                    <p className="text-gray-400 text-xl">No accounts found matching "{searchTerm}"</p>
+                                </div>
+                            ) : filteredAccounts.map(([key, account], index) => (
+                                <div 
+                                    key={key} 
+                                    className="glass-card-strong card-hover p-6 rounded-2xl shadow-xl animate-fadeInUp"
+                                    style={{animationDelay: `${0.1 * (index + 1)}s`, opacity: mounted ? 1 : 0}}
+                                >
+                                    <div className="flex items-center justify-between mb-4">
+                                        <h2 className="text-white text-xl font-semibold tracking-tight">{account.name}</h2>
+                                        <div className="flex gap-2">
+                                            {storedClients[key] && (
+                                                <span className="text-green-400 text-xs" title="Stored credentials available">✅</span>
+                                            )}
+                                            <button
+                                                onClick={() => copyToClipboard(account.account_id, 'Account ID')}
+                                                className="copy-btn text-gray-400 hover:text-blue-400 transition-colors"
+                                                title="Copy Account ID"
+                                            >
+                                                📋
+                                            </button>
+                                            <span className="text-2xl">🔐</span>
+                                        </div>
+                                    </div>
+                                    <div className="space-y-2 mb-4">
+                                        <p className="text-gray-300 text-sm flex items-center justify-between group">
+                                            <span className="flex items-center">
+                                                <span className="text-blue-400 mr-2">📋</span>
+                                                <span className="font-mono text-xs">{account.account_id}</span>
+                                            </span>
+                                        </p>
+                                        <p className="text-gray-300 text-sm flex items-center">
+                                            <span className="text-green-400 mr-2">👤</span>
+                                            <span className="text-xs">{account.role_name}</span>
+                                        </p>
+                                        <p className="text-gray-300 text-sm flex items-center">
+                                            <span className="text-purple-400 mr-2">🌍</span>
+                                            <span className="text-xs">{account.region}</span>
+                                        </p>
+                                    </div>
+                                    {storedClients[key] ? (
+                                        <button
+                                            onClick={() => openConsoleWithStored(key)}
+                                            className="btn-primary mt-4 w-full p-3 rounded-xl text-white text-sm font-semibold disabled:opacity-50 disabled:cursor-not-allowed relative z-10"
+                                            disabled={loading[key]}
+                                        >
+                                            {loading[key] ? (
+                                                <span className="flex items-center justify-center">
+                                                    <span className="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></span>
+                                                    Opening...
+                                                </span>
+                                            ) : (
+                                                <span className="flex items-center justify-center">
+                                                    <span className="mr-2">⚡</span>
+                                                    Quick Login
+                                                </span>
+                                            )}
+                                        </button>
+                                    ) : (
+                                        <>
+                                            <textarea
+                                                placeholder="Paste export credentials here..."
+                                                value={rawInput[key] || ""}
+                                                onChange={(e) => handleRawInputChange(key, e.target.value)}
+                                                rows="4"
+                                                className="w-full mt-3 p-3 text-green-400 rounded-xl text-sm font-mono border border-gray-700 transition-all"
+                                            ></textarea>
+                                            <button
+                                                onClick={() => openConsole(key)}
+                                                className="btn-primary mt-4 w-full p-3 rounded-xl text-white text-sm font-semibold disabled:opacity-50 disabled:cursor-not-allowed relative z-10"
+                                                disabled={loading[key]}
+                                            >
+                                                {loading[key] ? (
+                                                    <span className="flex items-center justify-center">
+                                                        <span className="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></span>
+                                                        Opening...
+                                                    </span>
+                                                ) : (
+                                                    <span className="flex items-center justify-center">
+                                                        <span className="mr-2">🚀</span>
+                                                        Open Console
+                                                    </span>
+                                                )}
+                                            </button>
+                                        </>
+                                    )}
+                                    {status[key] && (
+                                        <div className="mt-3 text-center text-sm p-2 rounded-xl status-badge font-medium" style={{
+                                            background: status[key].includes('✅') ? 'rgba(34, 197, 94, 0.15)' : 'rgba(239, 68, 68, 0.15)',
+                                            color: status[key].includes('✅') ? '#86efac' : '#fca5a5',
+                                            backdropFilter: 'blur(20px)'
+                                        }}>
+                                            {status[key]}
+                                        </div>
+                                    )}
+                                </div>
+                            ))}
+                        </div>
+
+                        {/* Auto-Login Services Section */}
+                        {Object.keys(autoLoginServices).length > 0 && (
+                            <div className="max-w-7xl mx-auto mb-12 animate-fadeInUp" style={{animationDelay: '0.5s', opacity: mounted ? 1 : 0}}>
+                                <div className="text-center mb-8">
+                                    <h2 className="text-3xl font-bold text-white mb-2">🚀 Auto-Login Services</h2>
+                                    <p className="text-gray-400">One-click automated login to {Object.keys(autoLoginServices).length} services</p>
+                                </div>
+                                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                                    {Object.entries(autoLoginServices).map(([serviceKey, service], index) => (
+                                        <div 
+                                            key={serviceKey}
+                                            className="glass-card-strong card-hover p-4 rounded-xl shadow-xl animate-fadeInUp"
+                                            style={{animationDelay: `${0.05 * (index + 20)}s`, opacity: mounted ? 1 : 0}}
+                                        >
+                                            <div className="text-center">
+                                                <div className="text-3xl mb-3">{service.icon}</div>
+                                                <h3 className="text-white text-base font-semibold mb-2 truncate" title={service.name}>{service.name}</h3>
+                                                <p className="text-gray-400 text-xs mb-3 font-mono truncate" title={service.url}>{service.url}</p>
+                                                <div className="text-xs text-gray-500 mb-3">
+                                                    <div className="truncate" title={service.username}>👤 {service.username}</div>
+                                                </div>
+                                                <button
+                                                    onClick={() => triggerAutoLogin(serviceKey)}
+                                                    className="btn-primary w-full p-2 rounded-lg text-white text-xs font-semibold disabled:opacity-50 disabled:cursor-not-allowed relative z-10"
+                                                    disabled={autoLoginLoading[serviceKey]}
+                                                >
+                                                    {autoLoginLoading[serviceKey] ? (
+                                                        <span className="flex items-center justify-center">
+                                                            <span className="inline-block w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin mr-1"></span>
+                                                            Logging in...
+                                                        </span>
+                                                    ) : (
+                                                        <span className="flex items-center justify-center">
+                                                            <span className="mr-1">🔐</span>
+                                                            Auto Login
+                                                        </span>
+                                                    )}
+                                                </button>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+                    </main>
+                    <Footer />
+                </div>
+            );
+        }
+
+        ReactDOM.createRoot(document.getElementById("root")).render(<AWSConsolePortal />);
+    </script>
+</body>
+</html>
